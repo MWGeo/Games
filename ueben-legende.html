@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Üben - Legende</title>
+<style>
+:root { --g:#2F5233; --lg:#E3EDDD; --cr:#FBF6E8; --sun:#F2B705; --or:#E88D14; --tx:#3A3A3A; --bl:#2C7DB8; --lbl:#E6F2FB; --ye:#FFF3C9; --red:#C0392B; --ok:#2E8B3D; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Fira Sans", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; background: var(--cr); color: var(--tx); font-size: 19px; line-height: 1.4; }
+#boot { padding: 24px; font-size: 22px; background: var(--ye); border-bottom: 4px solid var(--sun); }
+#boot small { display: block; margin-top: 8px; font-size: 16px; }
+.err { padding: 16px 24px; background: #FDE2E2; border-bottom: 4px solid var(--red); color: #7A1F16; font-size: 18px; }
+header.top { background: var(--g); color: var(--cr); display: flex; align-items: center; gap: 12px; padding: 12px 18px; position: sticky; top: 0; z-index: 5; }
+header.top h1 { font-family: "Caladea", Georgia, serif; font-size: 26px; margin: 0; flex: 1; }
+.stars { font-size: 22px; background: rgba(255,255,255,.14); border-radius: 22px; padding: 4px 14px; white-space: nowrap; }
+main { max-width: 1040px; margin: 0 auto; padding: 16px 16px 40px; }
+button { font: inherit; cursor: pointer; }
+.btn { min-height: 56px; min-width: 56px; padding: 10px 20px; border-radius: 14px; border: 3px solid var(--g); background: #fff; color: var(--g); font-weight: 700; font-size: 20px; }
+.btn.primary { background: var(--g); color: #fff; }
+.btn.small { min-height: 48px; font-size: 17px; padding: 6px 14px; }
+.btn:hover { background: var(--lg); } .btn.primary:hover { background: #3d6a42; }
+.btn:focus-visible, summary:focus-visible, .tile:focus-visible, input:focus-visible, .opt:focus-visible { outline: 5px solid var(--sun); outline-offset: 2px; }
+.top .btn { border-color: var(--cr); background: transparent; color: var(--cr); min-height: 48px; font-size: 18px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 18px 0; }
+.tile { background: #fff; border: 4px solid var(--g); border-radius: 18px; padding: 18px 14px; text-align: center; font-size: 21px; font-weight: 700; color: var(--g); min-height: 150px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.tile .ic { font-size: 44px; line-height: 1; }
+.tile small { font-weight: 400; font-size: 16px; color: var(--tx); }
+.tile.done { background: var(--lg); } .tile.done::after { content: "✓"; position: absolute; top: 8px; right: 14px; font-size: 30px; color: var(--ok); }
+.tile.expert { border-color: var(--or); color: #A85F00; background: #FFF6E6; }
+.tile:hover { transform: translateY(-2px); }
+.banner { background: var(--lg); border: 4px solid var(--ok); border-radius: 16px; padding: 14px 18px; font-size: 22px; font-weight: 700; color: var(--g); margin: 14px 0; }
+details.merk { background: var(--ye); border: 3px solid var(--sun); border-radius: 14px; padding: 8px 16px; margin: 12px 0; }
+details.merk summary { cursor: pointer; font-weight: 700; font-size: 21px; min-height: 44px; display: flex; align-items: center; }
+details.merk p { margin: 6px 0 8px; font-size: 20px; }
+.prompt { background: #fff; border: 3px solid var(--g); border-radius: 16px; padding: 12px 16px; margin: 12px 0; display: flex; gap: 12px; align-items: center; font-size: 24px; }
+.prompt .q { flex: 1; } .prompt b { color: var(--g); }
+.dots { display: flex; gap: 6px; margin: 8px 0; flex-wrap: wrap; }
+.dots span { width: 18px; height: 18px; border-radius: 50%; background: #D9D2BC; } .dots span.on { background: var(--ok); }
+.fb { position: sticky; top: 76px; z-index: 4; min-height: 64px; border-radius: 14px; padding: 12px 16px; font-size: 21px; margin: 10px 0; background: #fff; border: 3px dashed #BDB59A; }
+.fb.good { background: #E4F5E6; border: 3px solid var(--ok); color: #1B5E25; }
+.fb.bad { background: #FDECEC; border: 3px solid var(--red); color: #7A1F16; }
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 14px; align-items: start; }
+@media (max-width: 760px) { .stage { grid-template-columns: 1fr; } }
+svg.map { width: 100%; height: auto; border: 4px solid var(--tx); border-radius: 12px; background: #F3EFE4; display: block; touch-action: manipulation; }
+svg.map [data-cat] { cursor: pointer; }
+.legend { background: #fff; border: 4px solid var(--tx); border-radius: 12px; padding: 10px 12px; }
+.legend h3 { font-family: "Caladea", Georgia, serif; font-size: 24px; margin: 0 0 6px; color: var(--g); }
+.lrow { display: flex; align-items: center; gap: 10px; padding: 3px 4px; border-radius: 8px; font-size: 18px; min-height: 34px; }
+.lrow svg { flex: none; width: 36px; height: 22px; }
+.lrow.pick { cursor: pointer; min-height: 44px; border: 2px solid transparent; }
+.lrow.pick:hover { background: var(--lg); border-color: var(--g); }
+.lrow.okrow { background: #CFEFD3; border-color: var(--ok); }
+.lrow.norow { background: #FBD5D2; border-color: var(--red); animation: sh .3s 2; }
+.lrow.flash { background: var(--sun); animation: fl .5s 4; }
+.lrow.empty { color: #9B947E; }
+@keyframes fl { 50% { background: #fff; } }
+.pulse { stroke: #FFD400 !important; stroke-width: 3.5 !important; animation: pu .8s infinite alternate; }
+@keyframes pu { from { stroke-opacity: 1; } to { stroke-opacity: .25; } }
+.found { stroke: #2E8B3D !important; stroke-width: 3.5 !important; }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 12px 0; }
+.opt { min-height: 64px; border-radius: 14px; border: 3px solid var(--g); background: #fff; font-size: 21px; font-weight: 700; color: var(--g); padding: 8px 12px; display: flex; align-items: center; justify-content: center; gap: 10px; text-align: center; }
+.opt:hover { background: var(--lg); }
+.opt.ok { background: #CFEFD3; border-color: var(--ok); } .opt.no { background: #FBD5D2; border-color: var(--red); animation: sh .3s 2; }
+@keyframes sh { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.card { background: #fff; border: 4px solid var(--g); border-radius: 18px; padding: 22px 16px; text-align: center; font-size: 30px; font-weight: 700; margin: 12px 0; min-height: 120px; display: flex; align-items: center; justify-content: center; }
+.pls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.pls .opt { flex-direction: column; min-height: 120px; font-size: 24px; }
+.pls svg { width: 72px; height: 44px; }
+.found-list { font-size: 19px; margin: 8px 0; }
+.sheet { background: #fff; border: 4px solid var(--g); border-radius: 18px; padding: 20px; }
+.sheet input[type=text] { font: inherit; font-size: 22px; padding: 10px 14px; border: 3px solid var(--g); border-radius: 12px; width: 100%; max-width: 360px; }
+.sheet ul { list-style: none; padding: 0; margin: 12px 0; } .sheet li { font-size: 22px; padding: 6px 0; border-bottom: 2px dotted #D9D2BC; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .pulse { stroke-opacity: 1 !important; } .lrow.flash { background: var(--sun); } }
+</style>
+</head>
+<body>
+<div id="boot">Die Übung wird geladen …
+  <small>Bleibt diese Meldung stehen? Öffne die Datei in Chrome oder Edge (nicht in der Vorschau) und erlaube Skripte.</small>
+</div>
+<noscript><div class="err">Hier sind Skripte aus. Öffne diese Datei in Chrome oder Edge, dann geht die Übung.</div></noscript>
+<div id="errbox" class="err" hidden></div>
+<header class="top" id="top" hidden>
+  <button class="btn" id="back" hidden>← Zurück</button>
+  <h1>Üben - Legende</h1>
+  <div class="stars" id="stars" aria-live="polite">⭐ 0 / 4</div>
+</header>
+<main id="main" hidden></main>
+
+<script>
+window.onerror = function (msg, src, line, col) {
+  var b = document.getElementById("errbox");
+  if (b) { b.hidden = false; b.textContent = "Fehler: " + msg + " (Zeile " + line + "). Mache ein Foto davon und zeige es deiner Lehrkraft."; }
+  return false;
+};
+(function () {
+"use strict";
+var MERKSATZ = "Die Legende erklärt, was Zeichen und Farben auf der Karte bedeuten. Jede Karte hat ihre eigene Legende. Darum schaue ich zuerst in die Legende.";
+
+/* ---------- Daten der Schulkarte ---------- */
+var CAT = {
+  schule:{n:"Schule",c:"#D9534F",e:"#9E2F2B"}, halle:{n:"Sporthalle",c:"#3F7FD6",e:"#1F4E99"}, jugend:{n:"Jugendhaus",c:"#F0B429",e:"#A87A0C"},
+  gebaeude:{n:"sonstiges Gebäude",c:"#BDBDBD",e:"#8E8E8E"}, parkplatz:{n:"Parkplatz",c:"#DADADA",e:"#BDBDBD"}, rasen:{n:"Rasenplatz",c:"#7DBB6B",e:"#5E9A4E"},
+  kunstrasen:{n:"Kunstrasenplatz",c:"#8FD27E",e:"#FFFFFF"}, laufbahn:{n:"Laufbahn",c:"#C9775C",e:"#A85C42"}, asche:{n:"Ascheplatz",c:"#D98E6E",e:"#B87455"},
+  sand:{n:"Sandfläche",c:"#EBD9A0",e:"#CDB977"}, baeume:{n:"Bäume und Büsche",c:"#C5E0A8",e:"#A9CB88"}, strasse:{n:"Straße"}, bahn:{n:"Bahnlinie"}
+};
+var ORDER = ["schule","halle","jugend","gebaeude","parkplatz","rasen","kunstrasen","laufbahn","asche","sand","baeume","strasse","bahn"];
+var P = function (a) { return a; };
+var MAP = [
+ ["baeume",[[150,205],[205,215],[222,262],[200,300],[150,285],[135,240]]],
+ ["baeume",[[155,35],[200,25],[215,60],[205,100],[170,110],[150,90]]],
+ ["baeume",[[225,10],[300,0],[312,62],[262,92],[238,62]]],
+ ["laufbahn",[[0,5],[90,0],[150,15],[158,45],[155,95],[130,155],[100,205],[70,222],[30,225],[0,210]]],
+ ["rasen",[[0,27],[83,13],[143,37],[148,83],[120,143],[87,190],[40,200],[0,187]]],
+ ["asche",[[143,0],[190,0],[186,30],[150,28]]],
+ ["kunstrasen",[[0,250],[70,283],[77,333],[50,347],[0,347]]],
+ ["sand",[[63,240],[87,217],[97,233],[83,263],[63,253]]],
+ ["parkplatz",[[453,160],[498,165],[500,215],[470,222],[452,205]]],
+ ["parkplatz",[[140,160],[203,160],[208,195],[150,197]]],
+ ["strasse",{w:7,l:[[270,308],[330,285],[389,258],[440,243],[500,225],[540,212],[576,200],[592,195]]}],
+ ["strasse",{w:5,l:[[548,0],[543,27],[513,83],[476,140],[446,187],[413,230],[391,257],[396,280],[409,320],[409,347]]}],
+ ["strasse",{w:5,l:[[90,392],[263,377],[329,363],[409,347]]}],
+ ["strasse",{w:4,l:[[363,357],[383,392]]}],
+ ["bahn",{w:3.2,l:[[0,358],[130,362],[263,352],[409,322],[500,290],[592,257]]}],
+ ["gebaeude",[[135,118],[170,122],[160,150],[140,148]]],["gebaeude",[[217,0],[253,0],[250,27],[222,24]]],["gebaeude",[[403,17],[443,12],[447,52],[407,57]]],
+ ["gebaeude",[[287,233],[320,228],[323,268],[290,272]]],["gebaeude",[[516,170],[560,160],[583,195],[535,205]]],
+ ["gebaeude",[[409,262],[430,255],[436,278],[414,285]]],["gebaeude",[[440,262],[470,255],[475,280],[445,288]]],["gebaeude",[[480,260],[505,255],[510,285],[485,288]]],
+ ["gebaeude",[[522,240],[555,232],[562,262],[528,268]]],["gebaeude",[[400,276],[425,270],[430,296],[405,302]]],["gebaeude",[[440,284],[470,278],[474,298],[444,304]]],
+ ["gebaeude",[[130,270],[165,262],[172,292],[136,300]]],["gebaeude",[[175,275],[205,268],[212,300],[180,306]]],["gebaeude",[[210,290],[240,282],[248,315],[216,322]]],
+ ["gebaeude",[[95,315],[130,308],[137,338],[100,345]]],["gebaeude",[[150,320],[190,312],[198,340],[158,348]]],["gebaeude",[[225,328],[255,320],[262,350],[232,355]]],
+ ["gebaeude",[[265,300],[300,292],[306,322],[270,330]]],["gebaeude",[[320,305],[350,298],[356,330],[326,336]]],["gebaeude",[[355,275],[380,268],[386,295],[360,300]]],
+ ["gebaeude",[[525,95],[555,90],[560,122],[530,128]]],["gebaeude",[[565,95],[592,92],[592,128],[570,132]]],["gebaeude",[[530,140],[562,136],[565,162],[535,166]]],
+ ["gebaeude",[[560,10],[592,5],[592,45],[565,48]]],["gebaeude",[[470,40],[502,34],[506,66],[474,72]]],
+ ["schule",[[200.8,203.8],[217,173.8],[288.2,153.8],[298.2,176.2],[240.8,210]]],["schule",[[297,168],[393,155],[401,183],[306,203],[297,190]]],
+ ["schule",[[365,62],[420,56],[428,98],[372,104]]],["schule",[[429,98],[470,90],[483,138],[442,148]]],["schule",[[313,95],[356,88],[358,125],[318,128]]],
+ ["halle",[[222,112],[278,96],[288,132],[238,150],[205,128]]],["halle",[[423,340],[493,322],[501,363],[429,378]]],
+ ["jugend",[[352,218],[385,212],[392,245],[355,252]]]
+];
+
+/* ---------- Hilfsfunktionen ---------- */
+var NS = "http://www.w3.org/2000/svg";
+function $(s, e) { return (e || document).querySelector(s); }
+function el(tag, props, kids) {
+  var e = document.createElement(tag);
+  if (props) for (var k in props) { if (k === "text") e.textContent = props[k]; else if (k === "html") e.innerHTML = props[k]; else if (k.slice(0,2) === "on") e.addEventListener(k.slice(2), props[k]); else e.setAttribute(k, props[k]); }
+  (kids || []).forEach(function (c) { if (c) e.appendChild(c); });
+  return e;
+}
+function se(tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function pts(p) { return p.map(function (q) { return q[0] + "," + q[1]; }).join(" "); }
+function speak(text) {
+  try { if (!window.speechSynthesis) return; window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = "de-DE"; u.rate = 0.9; window.speechSynthesis.speak(u); } catch (e) {}
+}
+var hasSpeech = !!(window.speechSynthesis && window.SpeechSynthesisUtterance);
+
+/* ---------- Karte zeichnen ---------- */
+function drawMap(onHit) {
+  var svg = se("svg", { "class": "map", viewBox: "0 0 592 392", role: "img", "aria-label": "Karte der Schule und ihrer Umgebung" });
+  var bg = se("rect", { x: 0, y: 0, width: 592, height: 392, fill: "#F3EFE4", "data-cat": "" }); svg.appendChild(bg);
+  MAP.forEach(function (m) {
+    var cat = m[0], g = m[1], c = CAT[cat];
+    if (Array.isArray(g)) {
+      var p = se("polygon", { points: pts(g), fill: c.c, stroke: c.e || "none", "stroke-width": 0.9, "stroke-linejoin": "round", "data-cat": cat }); svg.appendChild(p);
+    } else if (cat === "strasse") {
+      var grp = se("g", { "data-cat": cat });
+      grp.appendChild(se("polyline", { points: pts(g.l), fill: "none", stroke: "#A8A8A8", "stroke-width": g.w + 2.4, "stroke-linejoin": "round", "stroke-linecap": "butt", "data-cat": cat }));
+      grp.appendChild(se("polyline", { points: pts(g.l), fill: "none", stroke: "#FFFFFF", "stroke-width": g.w, "stroke-linejoin": "round", "stroke-linecap": "butt", "data-cat": cat }));
+      grp.appendChild(se("polyline", { points: pts(g.l), fill: "none", stroke: "transparent", "stroke-width": 16, "data-cat": cat }));
+      svg.appendChild(grp);
+    } else {
+      var gr = se("g", { "data-cat": cat });
+      gr.appendChild(se("polyline", { points: pts(g.l), fill: "none", stroke: "#3A3A3A", "stroke-width": g.w, "data-cat": cat }));
+      gr.appendChild(se("polyline", { points: pts(g.l), fill: "none", stroke: "#FFFFFF", "stroke-width": 1.3, "stroke-dasharray": "5 5", "data-cat": cat }));
+      gr.appendChild(se("polyline", { points: pts(g.l), fill: "none", stroke: "transparent", "stroke-width": 16, "data-cat": cat }));
+      svg.appendChild(gr);
+    }
+  });
+  svg.addEventListener("click", function (ev) {
+    var t = ev.target; while (t && t !== svg && !t.hasAttribute("data-cat")) t = t.parentNode;
+    var cat = t && t.getAttribute ? t.getAttribute("data-cat") : "";
+    onHit(cat || "", ev);
+  });
+  return svg;
+}
+function setCls(svg, cat, cls, on) {
+  var all = svg.querySelectorAll('[data-cat="' + cat + '"]');
+  for (var i = 0; i < all.length; i++) { var e = all[i]; if (e.tagName === "g") continue; if (e.getAttribute("stroke") === "transparent") continue; if (on) e.classList.add(cls); else e.classList.remove(cls); }
+}
+function clearCls(svg, cls) { var all = svg.querySelectorAll("." + cls); for (var i = 0; i < all.length; i++) all[i].classList.remove(cls); }
+function swatch(cat) {
+  var c = CAT[cat], s = se("svg", { viewBox: "0 0 36 22", "aria-hidden": "true" });
+  if (cat === "strasse") { s.appendChild(se("rect", { x: 0, y: 0, width: 36, height: 22, fill: "#F3EFE4", rx: 3 })); s.appendChild(se("line", { x1: 0, y1: 11, x2: 36, y2: 11, stroke: "#A8A8A8", "stroke-width": 10 })); s.appendChild(se("line", { x1: 0, y1: 11, x2: 36, y2: 11, stroke: "#fff", "stroke-width": 7 })); }
+  else if (cat === "bahn") { s.appendChild(se("rect", { x: 0, y: 0, width: 36, height: 22, fill: "#F3EFE4", rx: 3 })); s.appendChild(se("line", { x1: 0, y1: 11, x2: 36, y2: 11, stroke: "#3A3A3A", "stroke-width": 5 })); s.appendChild(se("line", { x1: 2, y1: 11, x2: 36, y2: 11, stroke: "#fff", "stroke-width": 2, "stroke-dasharray": "5 5" })); }
+  else s.appendChild(se("rect", { x: 1, y: 2, width: 34, height: 18, rx: 3, fill: c.c, stroke: c.e && c.e !== "#FFFFFF" ? c.e : "#9A9A9A", "stroke-width": 1.5 }));
+  return s;
+}
+function legendBox(cats, hideNames) {
+  var box = el("div", { "class": "legend", "aria-label": "Legende" }, [el("h3", { text: "Legende" })]);
+  cats.forEach(function (cat) {
+    var row = el("div", { "class": "lrow" + (hideNames ? " empty" : ""), "data-lcat": cat }, [swatch(cat), el("span", { text: hideNames ? "?" : CAT[cat].n })]);
+    box.appendChild(row);
+  });
+  return box;
+}
+function flashLegend(box, cat) {
+  var rows = box.querySelectorAll(".lrow");
+  for (var i = 0; i < rows.length; i++) { rows[i].classList.remove("flash"); if (rows[i].getAttribute("data-lcat") === cat) { void rows[i].offsetWidth; rows[i].classList.add("flash"); } }
+}
+
+/* ---------- Zustand ---------- */
+var done = { k1: false, k2: false, k3: false, k4: false, ex: false };
+var main = $("#main"), backBtn = $("#back"), starsEl = $("#stars");
+var T = {}; // Testzugriff
+function starCount() { return ["k1","k2","k3","k4"].filter(function (k) { return done[k]; }).length; }
+function updateStars() { starsEl.textContent = "⭐ " + starCount() + " / 4" + (done.ex ? "  🧠" : ""); }
+function merk() { return el("details", { "class": "merk" }, [el("summary", { text: "💡 Merksatz" }), el("p", { text: MERKSATZ })]); }
+function dots(n, k) { var d = el("div", { "class": "dots", "aria-label": k + " von " + n + " geschafft" }); for (var i = 0; i < n; i++) d.appendChild(el("span", { "class": i < k ? "on" : "" })); return d; }
+function promptBar(html, speakText) {
+  var kids = [el("div", { "class": "q", html: html })];
+  if (hasSpeech) kids.push(el("button", { "class": "btn small", type: "button", "aria-label": "Vorlesen", text: "🔊", onclick: function () { speak(speakText()); } }));
+  return el("div", { "class": "prompt" }, kids);
+}
+function setFb(fb, kind, text) { fb.className = "fb" + (kind ? " " + kind : ""); fb.textContent = text; }
+function show(nodes, withBack) { main.innerHTML = ""; nodes.forEach(function (n) { main.appendChild(n); }); backBtn.hidden = !withBack; window.scrollTo(0, 0); updateStars(); }
+function finish(key, extraNodes) {
+  var first = !done[key]; done[key] = true; updateStars();
+  var msg = key === "ex" ? "🧠 Geschafft! Expertenaufgabe gelöst." : "⭐ Geschafft! Du hast einen Stern.";
+  var kids = [el("div", { "class": "banner", text: msg })].concat(extraNodes || []);
+  kids.push(el("button", { "class": "btn primary", type: "button", text: "Zurück zum Menü", onclick: menu }));
+  return kids;
+}
+
+/* ---------- Menü ---------- */
+function menu() {
+  T.cur = null;
+  var tiles = el("div", { "class": "tiles" });
+  [["k1","🗺️","Karte lesen","Finde es auf der Karte"],["k2","🔍","Zeichen finden","Suche es in der Legende"],["k3","🔷","Punkt, Linie, Fläche","Sortiere die Zeichen"],["k4","✅","Stimmt oder nicht?","Prüfe die Aussagen"]].forEach(function (t) {
+    tiles.appendChild(el("button", { "class": "tile" + (done[t[0]] ? " done" : ""), type: "button", onclick: function () { ({k1:ex1,k2:ex2,k3:ex3,k4:ex4})[t[0]](); } }, [el("span", { "class": "ic", text: t[1] }), el("span", { text: t[2] }), el("small", { text: t[3] })]));
+  });
+  tiles.appendChild(el("button", { "class": "tile expert" + (done.ex ? " done" : ""), type: "button", onclick: exExpert }, [el("span", { "class": "ic", text: "🧠" }), el("span", { text: "Expertenaufgabe (Zusatz)" }), el("small", { text: "Was fehlt in der Legende?" })]));
+  tiles.appendChild(el("button", { "class": "tile", type: "button", onclick: sheet }, [el("span", { "class": "ic", text: "📄" }), el("span", { text: "Ergebnisblatt" }), el("small", { text: "Dein Ergebnis" })]));
+  var kids = [el("p", { html: "Das ist unsere Schule. Löse die Aufgaben. Ziel: <b>mindestens 3 Sterne</b> ⭐" }), merk()];
+  if (starCount() >= 3) kids.push(el("div", { "class": "banner", id: "goal", text: "🎉 Mindestens 3 Sterne! Mache jetzt den Check in itslearning." }));
+  kids.push(tiles);
+  show(kids, false);
+}
+backBtn.addEventListener("click", menu);
+
+/* ---------- Aufgabe 1: Karte lesen ---------- */
+function ex1() {
+  var targets = shuffle(["halle", "schule", "jugend", "parkplatz", "laufbahn", "bahn", "strasse"]);
+  var total = targets.length, queue = targets.slice(), solved = 0, missed = {};
+  var fb = el("div", { "class": "fb", role: "status", text: "Lies die Aufgabe. Schau in die Legende. Klicke dann auf die Karte." });
+  var q = el("span"), progress = el("div");
+  var legend = legendBox(ORDER);
+  var svg = drawMap(function (cat) {
+    if (!queue.length) return;
+    var cur = queue[0];
+    T.cur = { type: "k1", answer: cur };
+    if (cat === cur) {
+      solved++; queue.shift(); setFb(fb, "good", "Richtig! 👍 Das ist: " + CAT[cur].n + ".");
+      if (!queue.length) return end();
+      nextPrompt();
+    } else {
+      var what = cat ? CAT[cat].n : "leerer Boden";
+      setFb(fb, "bad", "Nicht ganz. Das ist: " + what + ". Tipp: Schau in die Legende. Welches Zeichen gehört zu „" + CAT[cur].n + "“?");
+      flashLegend(legend, cur);
+      if (!missed[cur]) { missed[cur] = true; queue.push(cur); total = total; }
+    }
+  });
+  var pb = promptBar("", function () { return "Klicke auf: " + CAT[queue[0]].n; });
+  function nextPrompt() {
+    var cur = queue[0]; T.cur = { type: "k1", answer: cur };
+    pb.querySelector(".q").innerHTML = "Klicke auf: <b>" + CAT[cur].n + "</b>";
+    progress.replaceWith(progress = dots(targets.length, Math.min(solved, targets.length)));
+  }
+  function end() {
+    T.cur = null;
+    show(finish("k1"), true);
+  }
+  progress = dots(targets.length, 0);
+  show([pb, progress, fb, el("div", { "class": "stage" }, [svg, legend]), merk()], true);
+  nextPrompt();
+}
+
+/* ---------- Aufgabe 2: Zeichen in der Legende finden ---------- */
+function ex2() {
+  var items = shuffle(["schule", "halle", "jugend", "rasen", "parkplatz", "laufbahn", "strasse", "bahn"]);
+  var tips = {
+    schule: "Das Zeichen ist rot. Suche in der Legende die rote Farbe.",
+    halle: "Das Zeichen ist blau. Suche in der Legende die blaue Farbe.",
+    jugend: "Das Zeichen ist gelb. Suche in der Legende die gelbe Farbe.",
+    rasen: "Das Zeichen ist grün. Es ist ein dunkles Grün.",
+    parkplatz: "Das Zeichen ist hellgrau. Es ist heller als die Häuser.",
+    laufbahn: "Das Zeichen ist rotbraun. Es liegt um den Rasenplatz.",
+    strasse: "Das Zeichen ist eine weiße Linie mit grauem Rand.",
+    bahn: "Das Zeichen ist eine schwarze Linie mit weißen Strichen."
+  };
+  var queue = items.slice(), solved = 0, missed = {}, locked = false;
+  var fb = el("div", { "class": "fb", role: "status", text: "Das Zeichen blinkt. Suche es in der Legende. Klicke dann auf die Zeile." });
+  var svg = drawMap(function () {});
+  var legend = legendBox(ORDER);
+  var progress = dots(items.length, 0);
+  var pb = promptBar("", function () { return "Das Zeichen blinkt. Suche es in der Legende und klicke darauf."; });
+  function nextPrompt() {
+    clearCls(svg, "pulse"); locked = false;
+    var cur = queue[0]; T.cur = { type: "k2", answer: cur };
+    setCls(svg, cur, "pulse", true);
+    pb.querySelector(".q").innerHTML = "Das <b>blinkende</b> Zeichen: Was bedeutet es? Klicke in der <b>Legende</b> darauf.";
+  }
+  var rows = legend.querySelectorAll(".lrow");
+  Array.prototype.forEach.call(rows, function (row) {
+    var c = row.getAttribute("data-lcat");
+    row.classList.add("pick"); row.setAttribute("role", "button"); row.setAttribute("tabindex", "0");
+    function pick() {
+      if (locked || !queue.length) return;
+      var cur = queue[0];
+      if (c === cur) {
+        locked = true; row.classList.add("okrow"); solved++; queue.shift();
+        setFb(fb, "good", "Richtig! 👍 Das Zeichen bedeutet: " + CAT[cur].n + ".");
+        progress.replaceWith(progress = dots(items.length, solved));
+        if (!queue.length) return setTimeout(end, 900);
+        setTimeout(function () { row.classList.remove("okrow"); nextPrompt(); }, 900);
+      } else {
+        row.classList.add("norow"); setTimeout(function () { row.classList.remove("norow"); }, 700);
+        setFb(fb, "bad", "Nicht ganz. Tipp: " + tips[cur]);
+        if (!missed[cur]) { missed[cur] = true; queue.push(cur); }
+      }
+    }
+    row.addEventListener("click", pick);
+    row.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+  });
+  function end() {
+    clearCls(svg, "pulse"); T.cur = null;
+    show(finish("k2"), true);
+  }
+  show([pb, progress, fb, el("div", { "class": "stage" }, [svg, legend]), merk()], true);
+  nextPrompt();
+}
+
+/* ---------- Aufgabe 3: Punkt, Linie, Fläche ---------- */
+function ex3() {
+  var DATA = [
+    { t: "Stadt", a: "punkt", tip: "Auf einer Karte ist eine Stadt klein. Sie ist oft nur ein Punkt." },
+    { t: "Fluss", a: "linie", tip: "Ein Fluss ist lang und schmal. Er wird als Linie gezeichnet." },
+    { t: "See", a: "flaeche", tip: "Ein See ist breit. Er wird als Fläche gezeichnet." },
+    { t: "Bushaltestelle", a: "punkt", tip: "Eine Haltestelle ist ein einzelner Ort. Das ist ein Punkt." },
+    { t: "Bahnlinie", a: "linie", tip: "Eine Bahnlinie ist ein langer Weg. Das ist eine Linie." },
+    { t: "Wald", a: "flaeche", tip: "Ein Wald bedeckt ein Gebiet. Das ist eine Fläche." },
+    { t: "Berggipfel", a: "punkt", tip: "Ein Gipfel ist ein einzelner Ort. Das ist ein Punkt." },
+    { t: "Straße", a: "linie", tip: "Eine Straße ist ein langer Weg. Das ist eine Linie." },
+    { t: "Parkplatz", a: "flaeche", tip: "Ein Parkplatz hat eine Größe. Auf unserer Karte ist er eine Fläche." },
+    { t: "Grenze", a: "linie", tip: "Eine Grenze verläuft entlang einer Strecke. Das ist eine Linie." }
+  ];
+  var queue = shuffle(DATA), total = DATA.length, solved = 0, missed = {};
+  var fb = el("div", { "class": "fb", role: "status", text: "Ist es ein Punkt, eine Linie oder eine Fläche?" });
+  var progress = dots(total, 0), card = el("div", { "class": "card" });
+  var pb = promptBar("Wie wird es auf der Karte gezeichnet?", function () { return "Wie wird " + queue[0].t + " auf der Karte gezeichnet? Punkt, Linie oder Fläche?"; });
+  function icon(kind) {
+    var s = se("svg", { viewBox: "0 0 72 44", "aria-hidden": "true" });
+    if (kind === "punkt") s.appendChild(se("circle", { cx: 36, cy: 22, r: 9, fill: "#C0392B" }));
+    if (kind === "linie") s.appendChild(se("path", { d: "M6 36 Q 22 4 38 24 T 66 8", fill: "none", stroke: "#2E75B6", "stroke-width": 6, "stroke-linecap": "round" }));
+    if (kind === "flaeche") s.appendChild(se("path", { d: "M10 14 L40 6 L64 22 L54 38 L16 36 Z", fill: "#7DBB6B", stroke: "#4E8F42", "stroke-width": 2 }));
+    return s;
+  }
+  var grid = el("div", { "class": "pls" });
+  [["punkt", "Punkt"], ["linie", "Linie"], ["flaeche", "Fläche"]].forEach(function (k) {
+    var b = el("button", { "class": "opt", type: "button" }, [icon(k[0]), el("span", { text: k[1] })]);
+    b.addEventListener("click", function () {
+      var cur = queue[0];
+      if (!cur) return;
+      if (cur.a === k[0]) {
+        b.classList.add("ok"); solved++; queue.shift(); setFb(fb, "good", "Richtig! 👍 " + cur.t + " ist ein " + k[1] + ".");
+        progress.replaceWith(progress = dots(total, solved));
+        if (!queue.length) return end();
+        setTimeout(function () { b.classList.remove("ok"); nextItem(); }, 500);
+      } else {
+        b.classList.add("no"); setFb(fb, "bad", "Nicht ganz. Tipp: " + cur.tip);
+        setTimeout(function () { b.classList.remove("no"); }, 700);
+        if (!missed[cur.t]) { missed[cur.t] = true; queue.push(cur); }
+      }
+    });
+    grid.appendChild(b);
+  });
+  function nextItem() { var cur = queue[0]; T.cur = { type: "k3", answer: cur.a }; card.textContent = cur.t; }
+  function end() { T.cur = null; show(finish("k3"), true); }
+  show([pb, progress, fb, card, grid, merk()], true);
+  nextItem();
+}
+
+/* ---------- Aufgabe 4: Stimmt oder stimmt nicht ---------- */
+function ex4() {
+  var DATA = [
+    { t: "Die Legende erklärt Zeichen und Farben.", a: true, tip: "Genau dafür ist die Legende da." },
+    { t: "Eine Farbe bedeutet auf jeder Karte dasselbe.", a: false, tip: "Im Atlas heißt Grün oft Tiefland. Auf unserer Schulkarte heißt Grün: Rasenplatz." },
+    { t: "Jede Karte hat ihre eigene Legende.", a: true, tip: "Die Zeichen sind auf jeder Karte anders. Darum braucht jede Karte eine eigene Legende." },
+    { t: "Ich muss die Legende nicht lesen. Ich rate einfach.", a: false, tip: "Raten geht oft schief. Nur die Legende sagt, was ein Zeichen bedeutet." },
+    { t: "Die Legende steht meistens am Rand der Karte.", a: true, tip: "Schau an den Rand der Karte oder darunter." },
+    { t: "Zuerst sehe ich ein Zeichen. Dann suche ich es in der Legende.", a: true, tip: "So geht es: Sehen, Suchen, Finden, Lesen." },
+    { t: "Die Legende zeigt nur Farben, aber keine Zeichen.", a: false, tip: "Die Legende erklärt Farben und Zeichen, zum Beispiel Punkte und Linien." },
+    { t: "Ein roter Punkt kann auf einer Karte eine Stadt sein.", a: true, tip: "Ein Punkt kann einen Ort zeigen, zum Beispiel eine Stadt. Die Legende sagt es dir." }
+  ];
+  var queue = shuffle(DATA), total = DATA.length, solved = 0, missed = {};
+  var fb = el("div", { "class": "fb", role: "status", text: "Lies den Satz. Stimmt er?" });
+  var progress = dots(total, 0), card = el("div", { "class": "card", style: "font-size:26px" });
+  var pb = promptBar("Stimmt das?", function () { return "Stimmt das? " + queue[0].t; });
+  var grid = el("div", { "class": "opts" });
+  [[true, "👍 Stimmt"], [false, "👎 Stimmt nicht"]].forEach(function (k) {
+    var b = el("button", { "class": "opt", type: "button", text: k[1] });
+    b.addEventListener("click", function () {
+      var cur = queue[0]; if (!cur) return;
+      if (cur.a === k[0]) {
+        b.classList.add("ok"); solved++; queue.shift(); setFb(fb, "good", "Richtig! 👍 " + cur.tip);
+        progress.replaceWith(progress = dots(total, solved));
+        if (!queue.length) return end();
+        setTimeout(function () { b.classList.remove("ok"); nextItem(); }, 900);
+      } else {
+        b.classList.add("no"); setFb(fb, "bad", "Nicht ganz. Tipp: " + cur.tip);
+        setTimeout(function () { b.classList.remove("no"); }, 700);
+        if (!missed[cur.t]) { missed[cur.t] = true; queue.push(cur); }
+      }
+    });
+    grid.appendChild(b);
+  });
+  function nextItem() { var cur = queue[0]; T.cur = { type: "k4", answer: cur.a }; card.textContent = cur.t; }
+  function end() { T.cur = null; show(finish("k4"), true); }
+  show([pb, progress, fb, card, grid, merk()], true);
+  nextItem();
+}
+
+/* ---------- Expertenaufgabe: Was fehlt in der Legende? ---------- */
+function exExpert() {
+  var inLegend = ["schule", "halle", "jugend", "gebaeude", "strasse"];
+  var missing = ORDER.filter(function (c) { return inLegend.indexOf(c) < 0; });
+  var found = [];
+  var fb = el("div", { "class": "fb", role: "status", text: "Diese Legende ist nicht fertig. Klicke auf der Karte etwas an, das in der Legende fehlt." });
+  var list = el("div", { "class": "found-list" });
+  var cnt = el("span");
+  var pb = promptBar("Finde <b>4 Dinge</b>, die in der Legende <b>fehlen</b>. Gefunden: <span id=\"cnt\">0</span> / 4", function () { return "Finde vier Dinge, die in der Legende fehlen."; });
+  var legend = legendBox(inLegend);
+  var svg = drawMap(function (cat) {
+    T.cur = { type: "ex", missing: missing.filter(function (c) { return found.indexOf(c) < 0; }), found: found.length };
+    if (!cat) return setFb(fb, "bad", "Hier ist nur leerer Boden. Suche ein Zeichen oder eine Farbe.");
+    if (inLegend.indexOf(cat) >= 0) { flashLegend(legend, cat); return setFb(fb, "bad", "Nicht ganz. „" + CAT[cat].n + "“ steht schon in der Legende. Suche etwas anderes."); }
+    if (found.indexOf(cat) >= 0) return setFb(fb, "", "Das hast du schon gefunden. Suche etwas anderes.");
+    found.push(cat); setCls(svg, cat, "found", true);
+    setFb(fb, "good", "Richtig! 👍 „" + CAT[cat].n + "“ fehlt in der Legende.");
+    $("#cnt").textContent = Math.min(found.length, 4) + (found.length > 4 ? "+" : "");
+    list.textContent = "Das fehlt: " + found.map(function (c) { return CAT[c].n; }).join(", ");
+    if (found.length === 4 && !done.ex) { done.ex = true; updateStars(); fb.textContent += " 🧠 Geschafft! Du darfst weitersuchen: Insgesamt fehlen " + missing.length + " Einträge."; fb.className = "fb good"; menuBtn.hidden = false; }
+    if (found.length === missing.length) { fb.textContent = "🧠 Wow! Du hast alle " + missing.length + " fehlenden Einträge gefunden."; }
+  });
+  var menuBtn = el("button", { "class": "btn primary", type: "button", text: "Zurück zum Menü", hidden: "hidden", onclick: menu });
+  T.cur = { type: "ex", missing: missing.slice(), found: 0 };
+  show([pb, fb, el("div", { "class": "stage" }, [svg, legend]), list, menuBtn, merk()], true);
+}
+
+/* ---------- Ergebnisblatt ---------- */
+function sheet() {
+  T.cur = null;
+  var name = el("input", { type: "text", id: "vorname", placeholder: "Dein Vorname", "aria-label": "Vorname" });
+  var d = new Date(), dt = d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
+  var nm = el("p", { "class": "big", id: "nm", text: "" });
+  name.addEventListener("input", function () { nm.textContent = name.value ? "Name: " + name.value : ""; });
+  var li = function (k, t) { return el("li", { text: (done[k] ? "⭐ " : "☐ ") + t }); };
+  var box = el("div", { "class": "sheet" }, [
+    el("h2", { text: "Mein Ergebnis: Legende" }), name, nm,
+    el("p", { text: "Datum: " + dt }),
+    el("ul", {}, [li("k1", "Karte lesen"), li("k2", "Zeichen finden"), li("k3", "Punkt, Linie, Fläche"), li("k4", "Stimmt oder nicht?"), el("li", { text: (done.ex ? "🧠 " : "☐ ") + "Expertenaufgabe (Zusatz)" })]),
+    el("p", { html: "<b>Sterne: " + starCount() + " von 4</b>" + (starCount() >= 3 ? " 🎉 Ziel erreicht! Mache jetzt den Check in itslearning." : " Ziel: mindestens 3 Sterne.") }),
+    el("p", { text: "Mache einen Screenshot und gib ihn in itslearning ab. Das ist freiwillig." })
+  ]);
+  show([box], true);
+}
+
+/* ---------- Start ---------- */
+if (location.hash === "#test") window.__t = T;
+menu();
+$("#top").hidden = false; main.hidden = false;
+var boot = $("#boot"); if (boot) boot.parentNode.removeChild(boot);
+})();
+</script>
+</body>
+</html>

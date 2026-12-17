@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Geographie 5e – Üben</title>
+<style>
+:root { --dg:#2F5233; --lg:#E3EDDD; --cr:#FBF6E8; --sun:#F2B705; --or:#E88D14; --tx:#3A3A3A; }
+* { box-sizing: border-box; }
+body { margin:0; font-family:"Fira Sans","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif; background:var(--cr); color:var(--tx); font-size:20px; line-height:1.4; }
+header { background:var(--dg); color:#fff; padding:22px 18px 26px; border-bottom:6px solid var(--sun); }
+header h1 { font-family:"Caladea",Georgia,serif; font-size:34px; margin:0; max-width:900px; margin:0 auto; }
+main { max-width:900px; margin:0 auto; padding:18px; }
+.lead { font-size:22px; margin:6px 0 18px; }
+h2 { font-family:"Caladea",Georgia,serif; color:var(--dg); font-size:26px; margin:26px 0 10px; }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+a.tile { display:flex; flex-direction:column; gap:6px; min-height:130px; padding:18px; background:#fff; border:4px solid var(--dg); border-radius:20px; color:var(--dg); text-decoration:none; font-weight:700; font-size:24px; }
+a.tile:hover { background:var(--lg); }
+a.tile:focus-visible { outline:5px solid var(--sun); outline-offset:2px; }
+a.tile .ic { font-size:44px; line-height:1; }
+a.tile small { font-weight:400; font-size:18px; color:var(--tx); }
+footer { max-width:900px; margin:30px auto 40px; padding:0 18px; font-size:16px; color:#6b6b6b; }
+</style>
+</head>
+<body>
+<header><h1>Geographie 5e – Üben</h1></header>
+<main>
+  <p class="lead">Wähle eine Übung. Du brauchst kein Konto. Sammle mindestens 3 Sterne ⭐</p>
+
+  <h2>Mit Karten arbeiten</h2>
+  <div class="tiles">
+    <!-- Neue Übung: einen weiteren <a class="tile"> Block kopieren und href + Text ändern -->
+    <a class="tile" href="ueben-legende.html"><span class="ic">🗺️</span>Üben - Legende<small>Zeichen und Farben auf der Karte verstehen</small></a>
+    <a class="tile" href="ueben-kartentypen.html"><span class="ic">🧭</span>Üben - Kartentypen<small>Physisch, politisch oder thematisch?</small></a>
+  </div>
+</main>
+<footer>Materialien für den Geographieunterricht. Es werden keine Daten gespeichert.</footer>
+</body>
+</html>
